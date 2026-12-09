@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H3T7N5VRC6.com.sockstar85.ChallengePreview"],
+        "components": [{ "/": "/join/*" }]
+      }
+    ]
+  }
+}
