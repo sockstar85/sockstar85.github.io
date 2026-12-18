@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#FF7A3D"/>
+<path d="M-20 150Q512 300 1044 150V300Q512 450 -20 300Z" fill="#5AA9FF"/>
+<path d="M-20 182Q512 332 1044 182" stroke="#BFDDFF" stroke-width="16" fill="none"/>
+<path d="M-20 150Q512 300 1044 150M-20 300Q512 450 1044 300" stroke="#1A0A04" stroke-width="22" fill="none"/>
+<polyline points="402,300 453,300 478,249 512,351 538,283 563,300 622,300" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<ellipse cx="205" cy="740" rx="60" ry="38" fill="#FF4F7B" opacity=".6"/>
+<ellipse cx="819" cy="740" rx="60" ry="38" fill="#FF4F7B" opacity=".6"/>
+<ellipse cx="316" cy="565" rx="72" ry="94" fill="#1A0A04"/>
+<ellipse cx="708" cy="565" rx="72" ry="94" fill="#1A0A04"/>
+<circle cx="342" cy="527" r="27" fill="#fff"/><circle cx="734" cy="527" r="27" fill="#fff"/>
+<circle cx="299" cy="607" r="13" fill="#fff"/><circle cx="691" cy="607" r="13" fill="#fff"/>
+<path d="M425 718Q512 870 599 718Z" fill="#1A0A04" stroke="#1A0A04" stroke-width="24" stroke-linejoin="round"/>
+</svg>

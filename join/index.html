@@ -1,21 +1,76 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Join a challenge · Sore Winners</title>
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
 <style>
-body{font-family:-apple-system,system-ui,sans-serif;max-width:32rem;margin:12vh auto;padding:0 1.5rem;text-align:center;line-height:1.5}
-#code{font-size:2.5rem;font-weight:700;letter-spacing:.2em;margin:1rem 0}
-button{font-size:1rem;padding:.6rem 1.2rem;border-radius:.6rem;border:0;background:#222;color:#fff}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/BricolageGrotesque.ttf") format("truetype");font-weight:200 800;font-display:swap}
+:root{
+  --ground:#1E1A2E;--card:#2B2540;--border:#3D3558;--text:#F7F5FF;--muted:#B3ADC7;
+  --ink:#1A0A04;--orange:#FF7A3D;--orange-edge:#C24E1C;--gold:#FFD23F;--gold-edge:#C99A00;
+  --well:#1E1A2E;
+  --display:"Bricolage Grotesque",ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:light){:root{
+  --ground:#F4F1FA;--card:#FFFFFF;--border:#D9D3E8;--text:#1E1A2E;--muted:#5E5877;--well:#EFEAF8;
+}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--ground);color:var(--text);
+  font:17px/1.5 -apple-system,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start;
+  padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:26rem;text-align:center}
+.icon{width:88px;height:88px;border-radius:22px;border:3px solid var(--ink);display:block;margin:8px auto 14px}
+h1,#code{font-family:var(--display);font-weight:800}
+h1{font-size:2.1rem;line-height:1.1;margin:0 0 4px}
+.sub{margin:0 0 20px;color:var(--muted)}
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:26px;padding:22px;margin-bottom:16px;text-align:left}
+.code-card{text-align:center}
+.label{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+#code{font-size:2.6rem;line-height:1.1;letter-spacing:.14em;margin:0 0 18px;padding:14px 4px;background:var(--well);border-radius:18px;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#code.bad{font-size:1.2rem;letter-spacing:0;color:var(--muted);font-weight:700}
+button{font:800 1.05rem var(--display);min-height:50px;padding:12px 26px;border-radius:16px;border:3px solid var(--ink);
+  background:var(--orange);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 0 var(--ink),0 2px 0 3px var(--orange-edge);
+  margin-bottom:8px;transition:transform .2s,box-shadow .2s}
+button:active{transform:translateY(5px);box-shadow:0 0 0 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.beta{border-color:var(--gold);}
+.beta h2{display:inline-block;margin:0 0 8px;padding:3px 12px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--gold);color:var(--ink);font:800 .95rem var(--display)}
+h3{font:800 1.2rem var(--display);margin:0 0 8px}
+.card p{margin:0 0 8px}.card p:last-child{margin:0}
+ol{margin:0;padding-left:1.3em}
+li{margin:2px 0}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
 </style></head>
-<body>
-<h1>You're invited</h1>
-<p>Join a challenge in Sore Winners with this code:</p>
-<div id="code" aria-live="polite"></div>
-<p><button id="copy" hidden>Copy code</button></p>
-<p>If you have the app, open it, tap Join, and paste the code.<br>Sore Winners is in private testing, so ask whoever invited you how to get it.</p>
+<body><main>
+<img class="icon" src="app-icon.svg" alt="" width="88" height="88">
+<h1>You're invited!</h1>
+<p class="sub">Join a challenge in Sore Winners.</p>
+
+<section class="card code-card" aria-labelledby="lbl">
+  <p class="label" id="lbl">Your code</p>
+  <div id="code" aria-live="polite"></div>
+  <button id="copy" type="button" hidden>Copy code</button>
+</section>
+
+<section class="card beta">
+  <h2>Closed beta</h2>
+  <p>Sore Winners is in private testing, so it isn't in the App Store yet. Ask whoever invited you how to get it.</p>
+</section>
+
+<section class="card">
+  <h3>Already have the app?</h3>
+  <ol><li>Open Sore Winners</li><li>Tap Join</li><li>Paste the code</li></ol>
+</section>
+
 <script>
 var c=(new URLSearchParams(location.search).get("code")||"").toUpperCase().replace(/\s/g,"");
 var ok=/^[A-HJ-KM-NP-Z2-9]{6}$/.test(c);
-document.getElementById("code").textContent=ok?c:"No code in this link";
+var el=document.getElementById("code");
+el.textContent=ok?c:"No code in this link";
+if(!ok)el.className="bad";
 if(ok&&navigator.clipboard){var b=document.getElementById("copy");b.hidden=false;
 b.onclick=function(){navigator.clipboard.writeText(c);b.textContent="Copied"}}
-</script></body></html>
+</script></main></body></html>
