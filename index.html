@@ -31,7 +31,7 @@ h3{font-size:1.5rem;line-height:1.15}
 a{color:var(--text);font-weight:600;text-underline-offset:3px}
 a:hover{color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
 .muted{color:var(--muted)}
 .lede{max-width:34em;margin-top:14px;color:var(--muted);text-wrap:pretty}
 section{padding:clamp(64px,9vw,112px) 0 0}
@@ -40,28 +40,24 @@ section{padding:clamp(64px,9vw,112px) 0 0}
 .sticker{display:inline-block;color:var(--on-color);line-height:1;border:3px solid var(--ink);border-radius:.26em;
   box-shadow:0 0 0 4px var(--paper),0 11px 14px 2px rgba(0,0,0,.45)}
 
-/* Hero */
-.hero{position:relative;padding:0;display:flex;flex-direction:column;min-height:min(100svh,860px)}
-.hero .wrap{width:100%;padding-top:clamp(36px,6vw,64px);position:relative;z-index:2}
-h1{display:inline-flex;flex-direction:column;align-items:flex-start;font-size:clamp(3.5rem,10.5vw,7.4rem)}
+/* Hero: laid out like the app's welcome screen */
+.hero{padding:0}
+.hero .wrap{padding-top:clamp(36px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  grid-template-areas:"name art" "words art";column-gap:clamp(36px,5vw,72px);align-items:center}
+h1{grid-area:name;justify-self:start;display:inline-flex;flex-direction:column;align-items:flex-start;font-size:clamp(3.4rem,8.2vw,6.6rem)}
 h1 .sticker{padding:.03em .24em .1em}
-h1 .sore{background:var(--text);transform:rotate(-5deg)}
-h1 .winners{background:var(--orange);transform:rotate(2.5deg);margin:.02em 0 0 .16em}
-.tag{font:800 clamp(1.6rem,3.4vw,2.3rem)/1.1 var(--display);margin-top:clamp(30px,4vw,44px)}
-.hero .sub{font-size:clamp(1.05rem,1.8vw,1.25rem);margin-top:8px;color:var(--muted)}
+h1 .sore{background:var(--text);transform:rotate(-6deg)}
+h1 .winners{background:var(--orange);transform:rotate(3deg);margin:.02em 0 0 .1em}
+.words{grid-area:words;align-self:start}
+.tag{font:800 clamp(1.7rem,3.4vw,2.3rem)/1.1 var(--display);margin-top:clamp(30px,4vw,48px)}
+.hero .sub{font-size:clamp(1.1rem,1.8vw,1.25rem);margin-top:10px;color:var(--muted)}
 .status{margin-top:18px;font-weight:600}
-.climb{position:relative;margin-top:auto;height:clamp(250px,36vw,430px)}
-.plot{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-.plot path{vector-effect:non-scaling-stroke}
+.art{grid-area:art}
+.chart{display:block;width:100%;height:auto;overflow:visible}
 .z-light{fill:var(--light)}.z-moderate{fill:var(--moderate)}.z-hard{fill:var(--hard)}.z-vigorous{fill:var(--vigorous)}
-.wall,.edge,.line{fill:none;stroke-linejoin:round;stroke-linecap:round}
-.wall{stroke:var(--ink);stroke-width:3}.edge{stroke:var(--ink);stroke-width:11}.line{stroke:#fff;stroke-width:4.5}
-.names{position:absolute;inset:auto 0 0;display:flex;font-weight:700;font-size:clamp(.78rem,1.4vw,1.05rem);line-height:1.2}
-.names span{padding:0 6px 14px clamp(8px,1.4vw,18px)}
-.names span:nth-child(1){width:13%}.names span:nth-child(2){width:20%}
-.names span:nth-child(3){width:26%;color:var(--on-color)}.names span:nth-child(4){width:41%;color:var(--on-color)}
-.champ{position:absolute;right:clamp(4%,11vw,15%);bottom:75%;width:clamp(150px,27vw,330px);padding:0;border:0;background:none;
-  cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;border-radius:40px}
+/* The mascot sits over the chart's top left corner, as in the app */
+.champ{display:block;position:relative;z-index:1;width:28%;margin:0 0 -5.8% -2.9%;padding:0;border:0;background:none;transform:rotate(-10deg);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40px}
 .champ svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
 .cheer{display:none}
 .champ.on .cheer{display:inline}.champ.on .idle{display:none}
@@ -132,6 +128,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:flex-start}
 footer nav a{padding:6px 0}
 
 @media (max-width:820px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "art" "words"}
+  h1{justify-self:center;font-size:clamp(3.4rem,16vw,6.6rem)}
+  .art{margin-top:28px}
+  .tag{margin-top:26px}
   .steps{grid-template-columns:1fr;gap:28px}
   .steps li{display:grid;grid-template-columns:72px 1fr;column-gap:18px}
   .steps svg{grid-row:1/3;margin:0}
@@ -140,19 +140,14 @@ footer nav a{padding:6px 0}
   .bars{height:260px}.bar{height:calc(52px + var(--p)*3px)}
 }
 @media (max-width:560px){
-  .hero{min-height:min(100svh,800px)}
-  .climb{height:270px;margin-top:150px}
-  .names{font-size:.72rem}.names span{padding-left:7px}
   .see{grid-template-columns:1fr}
   .see>div+div{border-left:0;border-top:1.5px solid var(--border)}
 }
 @media (prefers-reduced-motion:no-preference){
   h1 .sticker{animation:pop .5s cubic-bezier(.3,1.7,.5,1) backwards}
   h1 .winners{animation-delay:.14s}
-  .plot{animation:draw 1.3s .3s cubic-bezier(.5,0,.3,1) backwards}
-  .names{animation:fade .4s 1.2s backwards}
-  .champ svg{animation:drop .55s 1.35s cubic-bezier(.3,1.5,.5,1) backwards}
-  .champ.hop svg{animation:hop .6s ease-out}
+  .champ svg{animation:hop .6s .5s ease-out}
+  .champ.hop svg{animation:again .6s ease-out}
   .eyes{transform-origin:70px 68px;animation:blink 3.8s 3s infinite}
   .js .podium:not(.up) .step{transform:scaleY(.02)}
   .js .podium:not(.up) .face,.js .podium:not(.up) .trophy{transform:scale(0)}
@@ -163,35 +158,40 @@ footer nav a{padding:6px 0}
 }
 @media (prefers-reduced-motion:reduce){.bar,.way{transition:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}}
-@keyframes draw{from{clip-path:inset(-60px 100% 0 0)}to{clip-path:inset(-60px 0 0 0)}}
-@keyframes fade{from{opacity:0}}
-@keyframes drop{from{opacity:0;transform:translateY(-70px)}}
 @keyframes hop{0%{transform:scale(1.08,.92)}35%{transform:translateY(-15%) scale(.95,1.06)}70%{transform:scale(1.06,.94)}100%{transform:none}}
+@keyframes again{0%{transform:scale(1.08,.92)}35%{transform:translateY(-15%) scale(.95,1.06)}70%{transform:scale(1.06,.94)}100%{transform:none}}
 @keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 </style></head>
 <body>
 <header class="hero">
   <div class="wrap">
     <h1 aria-label="Sore Winners"><span class="sticker sore" aria-hidden="true">SORE</span><span class="sticker winners" aria-hidden="true">WINNERS</span></h1>
-    <p class="tag">Points for real effort.</p>
-    <p class="sub">Challenge friends. Your heart proves the work.</p>
-    <p class="status">In private testing now. Needs an iPhone and an Apple Watch.</p>
-  </div>
-  <div class="climb">
-    <svg class="plot" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="z-light" d="M0.0 300 L0.0 231.0 L26.0 234.0 L52.0 236.9 L78.0 228.5 L104.0 238.2 L130.0 231.0 L130.0 300Z"/><path class="z-moderate" d="M130.0 300 L130.0 180.0 L155.0 179.4 L180.0 182.3 L205.0 187.4 L230.0 179.9 L255.0 187.8 L280.0 181.1 L305.0 187.2 L330.0 180.0 L330.0 300Z"/><path class="z-hard" d="M330.0 300 L330.0 132.0 L353.6 138.9 L377.3 133.3 L400.9 126.5 L424.5 138.3 L448.2 136.6 L471.8 129.9 L495.5 124.5 L519.1 130.7 L542.7 133.7 L566.4 124.0 L590.0 132.0 L590.0 300Z"/><path class="z-vigorous" d="M590.0 300 L590.0 66.0 L614.1 73.6 L638.2 60.0 L662.4 69.5 L686.5 72.0 L710.6 72.4 L734.7 69.2 L758.8 60.7 L782.9 71.4 L807.1 64.6 L831.2 63.7 L855.3 68.1 L879.4 65.2 L903.5 73.3 L927.6 73.4 L951.8 70.9 L975.9 63.0 L1000.0 66.0 L1000.0 300Z"/><path class="wall" d="M130.0 180.0 V300"/><path class="wall" d="M330.0 132.0 V300"/><path class="wall" d="M590.0 66.0 V300"/><path class="edge" d="M0.0 231.0 L26.0 234.0 L52.0 236.9 L78.0 228.5 L104.0 238.2 L130.0 231.0 L130.0 180.0 L155.0 179.4 L180.0 182.3 L205.0 187.4 L230.0 179.9 L255.0 187.8 L280.0 181.1 L305.0 187.2 L330.0 180.0 L330.0 132.0 L353.6 138.9 L377.3 133.3 L400.9 126.5 L424.5 138.3 L448.2 136.6 L471.8 129.9 L495.5 124.5 L519.1 130.7 L542.7 133.7 L566.4 124.0 L590.0 132.0 L590.0 66.0 L614.1 73.6 L638.2 60.0 L662.4 69.5 L686.5 72.0 L710.6 72.4 L734.7 69.2 L758.8 60.7 L782.9 71.4 L807.1 64.6 L831.2 63.7 L855.3 68.1 L879.4 65.2 L903.5 73.3 L927.6 73.4 L951.8 70.9 L975.9 63.0 L1000.0 66.0"/><path class="line" d="M0.0 231.0 L26.0 234.0 L52.0 236.9 L78.0 228.5 L104.0 238.2 L130.0 231.0 L130.0 180.0 L155.0 179.4 L180.0 182.3 L205.0 187.4 L230.0 179.9 L255.0 187.8 L280.0 181.1 L305.0 187.2 L330.0 180.0 L330.0 132.0 L353.6 138.9 L377.3 133.3 L400.9 126.5 L424.5 138.3 L448.2 136.6 L471.8 129.9 L495.5 124.5 L519.1 130.7 L542.7 133.7 L566.4 124.0 L590.0 132.0 L590.0 66.0 L614.1 73.6 L638.2 60.0 L662.4 69.5 L686.5 72.0 L710.6 72.4 L734.7 69.2 L758.8 60.7 L782.9 71.4 L807.1 64.6 L831.2 63.7 L855.3 68.1 L879.4 65.2 L903.5 73.3 L927.6 73.4 L951.8 70.9 L975.9 63.0 L1000.0 66.0"/></svg>
-    <div class="names" aria-hidden="true"><span>Light</span><span>Moderate</span><span>Moderately hard</span><span>Vigorous</span></div>
-    <button class="champ" type="button" aria-label="Make the mascot cheer">
-      <svg viewBox="-14 -12 168 148" aria-hidden="true">
-        <defs><path id="heart" d="M70 122C28 96 6 70 6 42C6 20 22 6 42 6C55 6 65 13 70 24C75 13 85 6 98 6C118 6 134 20 134 42C134 70 112 96 70 122Z"/><clipPath id="cut"><use href="#heart"/></clipPath></defs>
-        <use href="#heart" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
-        <use href="#heart" fill="#FF7A3D"/>
-        <g fill="#FF4F7B" opacity=".6"><ellipse cx="34" cy="86" rx="7" ry="4.5"/><ellipse cx="106" cy="86" rx="7" ry="4.5"/></g>
-        <g clip-path="url(#cut)" fill="none"><path d="M-5 22Q70 42 145 22V42Q70 62 -5 42Z" fill="#5AA9FF"/><path d="M-5 26Q70 46 145 26" stroke="#BFDDFF" stroke-width="2.5"/><path d="M57 42H63L66 36L70 48L73 40L76 42H83" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 22Q70 42 145 22M-5 42Q70 62 145 42" stroke="#1A0A04" stroke-width="4"/></g>
-        <use href="#heart" fill="none" stroke="#1A0A04" stroke-width="6" stroke-linejoin="round"/>
-        <g class="idle"><g class="eyes"><g fill="#1A0A04"><ellipse cx="52" cy="68" rx="8.5" ry="11"/><ellipse cx="88" cy="68" rx="8.5" ry="11"/></g><g fill="#fff"><circle cx="55" cy="63.5" r="3.2"/><circle cx="91" cy="63.5" r="3.2"/><circle cx="50" cy="73" r="1.5"/><circle cx="86" cy="73" r="1.5"/></g></g><path d="M61 84Q70 97 79 84Z" fill="#1A0A04" stroke="#1A0A04" stroke-width="3" stroke-linejoin="round"/></g>
-        <g class="cheer"><path d="M43 71Q52 59 61 71M79 71Q88 59 97 71" fill="none" stroke="#1A0A04" stroke-width="6" stroke-linecap="round"/><path d="M55 82Q70 106 85 82Z" fill="#1A0A04" stroke="#1A0A04" stroke-width="3" stroke-linejoin="round"/><path d="M63 94Q70 100 77 94Z" fill="#FF4F7B"/></g>
+    <div class="art">
+      <button class="champ" type="button" aria-label="Make the mascot cheer">
+        <svg viewBox="-14 -12 168 148" aria-hidden="true">
+          <defs><path id="heart" d="M70 122C28 96 6 70 6 42C6 20 22 6 42 6C55 6 65 13 70 24C75 13 85 6 98 6C118 6 134 20 134 42C134 70 112 96 70 122Z"/><clipPath id="cut"><use href="#heart"/></clipPath></defs>
+          <use href="#heart" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+          <use href="#heart" fill="#FF7A3D"/>
+          <g fill="#FF4F7B" opacity=".6"><ellipse cx="34" cy="86" rx="7" ry="4.5"/><ellipse cx="106" cy="86" rx="7" ry="4.5"/></g>
+          <g clip-path="url(#cut)" fill="none"><path d="M-5 22Q70 42 145 22V42Q70 62 -5 42Z" fill="#5AA9FF"/><path d="M-5 26Q70 46 145 26" stroke="#BFDDFF" stroke-width="2.5"/><path d="M57 42H63L66 36L70 48L73 40L76 42H83" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 22Q70 42 145 22M-5 42Q70 62 145 42" stroke="#1A0A04" stroke-width="4"/></g>
+          <use href="#heart" fill="none" stroke="#1A0A04" stroke-width="6" stroke-linejoin="round"/>
+          <g class="idle"><g class="eyes"><g fill="#1A0A04"><ellipse cx="52" cy="68" rx="8.5" ry="11"/><ellipse cx="88" cy="68" rx="8.5" ry="11"/></g><g fill="#fff"><circle cx="55" cy="63.5" r="3.2"/><circle cx="91" cy="63.5" r="3.2"/><circle cx="50" cy="73" r="1.5"/><circle cx="86" cy="73" r="1.5"/></g></g><path d="M61 84Q70 97 79 84Z" fill="#1A0A04" stroke="#1A0A04" stroke-width="3" stroke-linejoin="round"/></g>
+          <g class="cheer"><path d="M43 71Q52 59 61 71M79 71Q88 59 97 71" fill="none" stroke="#1A0A04" stroke-width="6" stroke-linecap="round"/><path d="M55 82Q70 106 85 82Z" fill="#1A0A04" stroke="#1A0A04" stroke-width="3" stroke-linejoin="round"/><path d="M63 94Q70 100 77 94Z" fill="#FF4F7B"/></g>
+        </svg>
+      </button>
+      <svg class="chart" viewBox="0 0 345 120" aria-hidden="true">
+        <defs><clipPath id="panel"><rect width="345" height="120" rx="16"/></clipPath><clipPath id="under"><path d="M0 100.8L4.3 100.8L21.6 100.8C24.4 100.8 27.3 79.2 30.2 79.2L64.7 79.2C67.6 79.2 70.4 60 73.3 60L150.9 60C153.8 60 156.7 31.2 159.6 31.2L340.7 31.2L345 31.2V120H0Z"/></clipPath><clipPath id="rise"><rect id="level" width="345" height="120"/></clipPath><g id="bands"><rect class="z-vigorous" y="0" width="345" height="48"/><rect class="z-hard" y="48" width="345" height="24"/><rect class="z-moderate" y="72" width="345" height="14.4"/><rect class="z-light" y="86.4" width="345" height="33.6"/><rect y="48" width="345" height="2" fill="#1A0A04"/><rect y="72" width="345" height="2" fill="#1A0A04"/><rect y="86.4" width="345" height="2" fill="#1A0A04"/></g></defs>
+        <g clip-path="url(#panel)"><use href="#bands" opacity=".28"/><g clip-path="url(#rise)"><use href="#bands" clip-path="url(#under)"/></g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trace" d="M0 100.8L4.3 100.8L21.6 100.8C24.4 100.8 27.3 79.2 30.2 79.2L64.7 79.2C67.6 79.2 70.4 60 73.3 60L150.9 60C153.8 60 156.7 31.2 159.6 31.2L340.7 31.2L345 31.2" stroke="#1A0A04" stroke-width="4.5"/><path class="trace" d="M0 100.8L4.3 100.8L21.6 100.8C24.4 100.8 27.3 79.2 30.2 79.2L64.7 79.2C67.6 79.2 70.4 60 73.3 60L150.9 60C153.8 60 156.7 31.2 159.6 31.2L340.7 31.2L345 31.2" stroke="#fff" stroke-width="2"/></g></g>
+        <rect x="1.5" y="1.5" width="342" height="117" rx="14.5" fill="none" stroke="#1A0A04" stroke-width="3"/>
+        <g id="pen" visibility="hidden"><g transform="translate(0 -4) scale(.105) translate(-70 -122)" stroke-linejoin="round"><use href="#heart" fill="#fff" stroke="#fff" stroke-width="84"/><use href="#heart" fill="#1A0A04" stroke="#1A0A04" stroke-width="46"/><use href="#heart" fill="#FF7A3D"/></g></g>
       </svg>
-    </button>
+    </div>
+    <div class="words">
+      <p class="tag">Points for real effort.</p>
+      <p class="sub">Challenge friends. Your heart proves the work.</p>
+      <p class="status">In private testing now. Needs an iPhone and an Apple Watch.</p>
+    </div>
   </div>
 </header>
 
@@ -286,6 +286,28 @@ champ.onclick=function(){
   champ.classList.remove("hop");void champ.offsetWidth;champ.classList.add("on","hop");
   clearTimeout(calm);calm=setTimeout(function(){champ.classList.remove("on","hop")},1400);
 };
+/* The same drawing as the app's welcome screen: a beating heart draws the line, then the color rises. */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){(function(){
+  var lines=document.querySelectorAll(".trace"),pen=document.getElementById("pen"),level=document.getElementById("level");
+  var long=lines[0].getTotalLength(),drawFor=2.2,fillAt=1.9,fillFor=.8,start,last,beat=0;
+  function part(t){return Math.min(Math.max(t,0),1)}
+  function frame(now){
+    start=start||now;var t=(now-start)/1000-.3,step=last?(now-last)/1000:0;last=now;
+    var d=part(t/drawFor);d=d*d*(3-2*d);
+    var tip=lines[0].getPointAtLength(long*d),f=part((t-fillAt)/fillFor);f=1-(1-f)*(1-f);
+    lines.forEach(function(l){l.style.strokeDasharray=long*d+" "+(long+9)});
+    level.setAttribute("y",120*(1-f));
+    /* It beats faster in the harder zones. */
+    beat+=step*(tip.y<48?5:tip.y<72?3.75:tip.y<86.4?2.5:1.5);
+    var p=beat%1,size=1+.45*(p<.3?Math.sin(p/.3*Math.PI/2):1-(p-.3)/.7),out=t-drawFor;
+    if(out>0)size=out<.12?1+out*1.25:1.15*(1-part((out-.12)/.33));
+    pen.setAttribute("transform","translate("+tip.x+" "+tip.y+") scale("+size+")");
+    pen.setAttribute("visibility",size>0?"visible":"hidden");
+    if(t<fillAt+fillFor||size>0)requestAnimationFrame(frame);
+    else lines.forEach(function(l){l.style.strokeDasharray=""});
+  }
+  frame(performance.now());
+})()}
 var ways=document.querySelectorAll(".way"),bars=document.querySelectorAll(".bar");
 ways.forEach(function(w){w.onclick=function(){
   var p=w.dataset.points.split(","),name=w.querySelector("strong").textContent;
