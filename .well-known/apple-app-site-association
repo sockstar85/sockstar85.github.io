@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["H3T7N5VRC6.com.sockstar85.ChallengePreview"],
+        "appIDs": ["H3T7N5VRC6.app.sorewinners.ios", "H3T7N5VRC6.com.sockstar85.ChallengePreview"],
         "components": [{ "/": "/join/*" }]
       }
     ]
