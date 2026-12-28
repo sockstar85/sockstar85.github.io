@@ -41,7 +41,7 @@ section{padding:clamp(64px,9vw,112px) 0 0}
   box-shadow:0 0 0 4px var(--paper),0 11px 14px 2px rgba(0,0,0,.45)}
 
 /* Hero: laid out like the app's welcome screen */
-.hero{padding:0}
+.hero{padding:0;overflow-x:clip}
 .hero .wrap{padding-top:clamp(36px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
   grid-template-areas:"name art" "words art";column-gap:clamp(36px,5vw,72px);align-items:center}
 h1{grid-area:name;justify-self:start;display:inline-flex;flex-direction:column;align-items:flex-start;font-size:clamp(3.4rem,8.2vw,6.6rem)}
@@ -51,7 +51,12 @@ h1 .winners{background:var(--orange);transform:rotate(3deg);margin:.02em 0 0 .1e
 .words{grid-area:words;align-self:start}
 .tag{font:800 clamp(1.7rem,3.4vw,2.3rem)/1.1 var(--display);margin-top:clamp(30px,4vw,48px)}
 .hero .sub{font-size:clamp(1.1rem,1.8vw,1.25rem);margin-top:10px;color:var(--muted)}
-.status{margin-top:18px;font-weight:600}
+/* A strip of gold tape across the page. Flat, so it doesn't look like a button. */
+.tape{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 16px;width:104%;margin:clamp(44px,6vw,76px) 0 0 -2%;
+  padding:16px 6%;transform:rotate(-1.2deg);text-align:center;background:var(--gold);color:var(--on-color);
+  border:solid var(--ink);border-width:3px 0;box-shadow:0 0 0 4px var(--paper),0 11px 14px 2px rgba(0,0,0,.45);font-weight:600}
+.tape strong{font:800 clamp(1.5rem,3.4vw,2.2rem)/1.15 var(--display)}
+.needs{margin-top:18px;font-weight:600}
 .art{grid-area:art}
 .chart{display:block;width:100%;height:auto;overflow:visible}
 .z-light{fill:var(--light)}.z-moderate{fill:var(--moderate)}.z-hard{fill:var(--hard)}.z-vigorous{fill:var(--vigorous)}
@@ -190,9 +195,10 @@ footer nav a{padding:6px 0}
     <div class="words">
       <p class="tag">Points for real effort.</p>
       <p class="sub">Challenge friends. Your heart proves the work.</p>
-      <p class="status">In private testing now. Needs an iPhone and an Apple Watch.</p>
+      <p class="needs">Needs an iPhone and an Apple Watch.</p>
     </div>
   </div>
+  <p class="tape"><strong>In private testing now</strong> <span>It isn't in the App Store yet.</span></p>
 </header>
 
 <main>
