@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Support · Sore Winners</title>
+<link rel="icon" href="../join/app-icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("../join/fonts/BricolageGrotesque.ttf") format("truetype");font-weight:200 800;font-display:swap}
+:root{
+  --ground:#1E1A2E;--card:#2B2540;--border:#3D3558;--text:#F7F5FF;--muted:#B3ADC7;
+  --ink:#1A0A04;--orange:#FF7A3D;--gold:#FFD23F;
+  --display:"Bricolage Grotesque",ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:light){:root{
+  --ground:#F4F1FA;--card:#FFFFFF;--border:#D9D3E8;--text:#1E1A2E;--muted:#5E5877;--orange:#C24E1C;
+}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--ground);color:var(--text);
+  font:17px/1.55 -apple-system,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start;
+  padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:40rem}
+header{text-align:center}
+.icon{width:72px;height:72px;border-radius:18px;border:3px solid var(--ink);display:block;margin:8px auto 12px}
+h1,h2{font-family:var(--display);font-weight:800}
+h1{font-size:2.1rem;line-height:1.1;margin:0 0 4px}
+.sub{margin:0 0 20px;color:var(--muted)}
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:26px;padding:22px;margin-bottom:16px}
+h2{font-size:1.25rem;margin:0 0 8px}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}
+ul{margin:0 0 10px;padding-left:1.3em}ul:last-child{margin-bottom:0}
+li{margin:3px 0}
+a{color:var(--orange);font-weight:600}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:8px}
+</style></head>
+<body><main>
+<header>
+<img class="icon" src="../join/app-icon.svg" alt="" width="72" height="72">
+<h1>Support</h1>
+<p class="sub">Help with Sore Winners.</p>
+</header>
+
+<section class="card">
+  <h2>Email us</h2>
+  <p><a href="mailto:support@sorewinners.app">support@sorewinners.app</a></p>
+  <p>Tell us what happened, and which iPhone and Apple Watch you have. Please don't send your password.</p>
+</section>
+<section class="card">
+  <h2>My workout isn't showing or has no points</h2>
+  <ul>
+    <li>Open the app after your workout, so it can read it from Apple Health.</li>
+    <li>In the Health app, tap your profile picture, then Apps, then Sore Winners. Turn on Workouts and Heart Rate.</li>
+    <li>Make sure the workout has heart rate. Without it, there are no points.</li>
+    <li>Workouts you type in by hand don't earn points.</li>
+    <li>Only workouts after you join a challenge count in it.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>I can't start a workout on my Apple Watch</h2>
+  <p>Finish setting up the iPhone app first, including your max heart rate. Then open Sore Winners on your Watch again.</p>
+</section>
+<section class="card">
+  <h2>How do I join a challenge?</h2>
+  <p>Tap +, then <strong>Join with a code</strong>. Enter the code your friend sent you.</p>
+</section>
+<section class="card">
+  <h2>How are points worked out?</h2>
+  <p>Each minute earns points for how hard your heart is working, based on your max heart rate. In the app, go to Profile, then <strong>How scoring works</strong>.</p>
+  <p>Sore Winners is a game, not medical advice. Check with a doctor before hard exercise.</p>
+</section>
+<section class="card">
+  <h2>I forgot my password</h2>
+  <p>On the Log in page, tap <strong>Forgot password?</strong> We'll email you a 6-digit code. If you don't see it, check your spam folder.</p>
+</section>
+<section class="card">
+  <h2>How do I report or block someone?</h2>
+  <p>In a challenge, tap the person, then the ••• button. Choose <strong>Report</strong> or <strong>Block</strong>.</p>
+  <p>Blocking hides their nickname from you. They aren't told. To undo it, go to Profile, then <strong>Blocked people</strong>.</p>
+</section>
+<section class="card">
+  <h2>How do I delete my account?</h2>
+  <p>Go to Profile, then <strong>Delete account and data</strong>. It can't be undone.</p>
+  <p>Can't get into the app? Email us from your account's email, and we'll delete it for you.</p>
+</section>
+
+<footer><p><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Use</a></p></footer>
+</main></body></html>
